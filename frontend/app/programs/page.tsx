@@ -36,7 +36,7 @@ export default function ProgramsPage() {
                   <div className="coach-preview" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '10px' }}>
                     {coach?.image && (
                       <div className="coach-thumb" style={{ width: '24px', height: '24px', borderRadius: '50%', overflow: 'hidden', border: '1px solid var(--blue-glow)' }}>
-                        <img src={coach.image} alt={coach.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <img src={coach.image} alt={coach.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: (coach as any).objectPosition || 'center 18%' }} />
                       </div>
                     )}
                     <span style={{ margin: 0 }}>{prog.coach}</span>
@@ -61,7 +61,7 @@ export default function ProgramsPage() {
             <div key={coach.name} className="coach-card reveal">
               <div className="coach-image">
                 {coach.image ? (
-                  <img src={coach.image} alt={coach.name} className="coach-portrait" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={coach.image} alt={coach.name} className="coach-portrait" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: (coach as any).objectPosition || 'center 18%' }} />
                 ) : (
                   <div className="coach-avatar">{coach.initials}</div>
                 )}
@@ -100,6 +100,7 @@ export default function ProgramsPage() {
                   src={selectedProgram.coach?.image} 
                   alt={selectedProgram.coach?.name} 
                   className="expanded-coach-img"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: (selectedProgram.coach as any)?.objectPosition || 'center 18%' }}
                 />
                 <div className="coach-overlay-info">
                   <h4>{selectedProgram.coach?.name}</h4>

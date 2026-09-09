@@ -44,7 +44,6 @@ export default function Navigation() {
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
-    { href: '/events', label: 'Events' },
     { href: '/gallery', label: 'Gallery' },
     { href: '/programs', label: 'Programs' },
     { href: '/locations', label: 'Locations' },
@@ -55,14 +54,14 @@ export default function Navigation() {
   return (
     <>
       <nav className={`nav${scrolled ? ' nav--scrolled' : ''}${menuOpen ? ' nav--menu-open' : ''}`}>
-        <Link 
-          href="/" 
-          className="nav-logo" 
+        <Link
+          href="/"
+          className="nav-logo"
           data-cursor-hover
-          style={{ 
-            display: 'inline-flex', 
-            alignItems: 'center', 
-            textShadow: 'none', 
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            textShadow: 'none',
             transform: 'none',
             fontSize: 'inherit',
             fontWeight: 'inherit',

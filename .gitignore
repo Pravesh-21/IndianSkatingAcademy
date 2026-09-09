@@ -1,3 +1,6 @@
+#folders
+ISA_images/
+
 # Dependencies
 node_modules/
 .agent/

@@ -8,6 +8,32 @@ import { programs, coaches } from '@/lib/data';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 
+const heroSlides = [
+  { src: '/images/hero/hero_artistic_0060.jpg', alt: 'ISA Artistic Skating Performance', title: 'Artistic Freestyle Skating' },
+  { src: '/images/hero/hero_rally_1217.jpg', alt: 'ISA Skating Rally & Event', title: 'World Record India & Global Genius Records' },
+  { src: '/images/hero/hero_rally_5839.jpg', alt: 'ISA Athletes Championship Rally', title: 'Championship Rally & Flag March' },
+  { src: '/images/hero/hero_staff_dsc3274.jpg', alt: 'ISA Coaching and Technical Staff Team', title: 'ISA Coaching & Technical Staff' },
+  { src: '/images/hero/hero_event_0074.jpg', alt: 'ISA Skating Event Gathering', title: 'Athletes & Champions Assembly' },
+  { src: '/images/hero/hero_event_0157.jpg', alt: 'ISA Skating Competition Demonstration', title: 'Speed & Agility Demonstration' },
+  { src: '/images/hero/hero_staff_dsc3284.jpg', alt: 'ISA Senior Coaches and Leadership Team', title: 'ISA Senior Coaches & Leadership' },
+  { src: '/images/hero/hero_event_0334.jpg', alt: 'ISA Skating Team Event', title: 'ISA Team Champions Rally' },
+  { src: '/images/hero/hero_rollball_0025.jpg', alt: 'ISA Roll Ball Tournament Match', title: 'Roll Ball National Tournament' },
+  { src: '/images/hero/hero_speed_bpn09396.jpg', alt: 'ISA Speed Skating Track Sprint', title: 'Speed Skating Track Sprint' },
+  { src: '/images/hero/hero_speed_9968.jpg', alt: 'ISA Speed Skater at Full Velocity', title: 'Elite Speed Racing' },
+];
+
+const skaterMarqueeItems = [
+  { src: '/images/skaters/marquee_artistic_0403.jpg', alt: 'ISA Artistic Freestyle Skating', objectPosition: '35% center' },
+  { src: '/images/skaters/marquee_rally_0059.jpg', alt: 'ISA Athletes Lined Up with National Flag', objectPosition: 'center center' },
+  { src: '/images/skaters/marquee_speed_00401.jpg', alt: 'ISA Champion Skater Trophy Presentation', objectPosition: 'center 28%' },
+  { src: '/images/skaters/marquee_rally_0072.jpg', alt: 'ISA Skating Championship Flag-off', objectPosition: 'center center' },
+  { src: '/images/skaters/marquee_skatemill_145442.jpg', alt: 'ISA Skatemill & Athletic Training', objectPosition: 'center 35%' },
+  { src: '/images/skaters/marquee_speed_00634.jpg', alt: 'ISA Champion Receiving Gold Medal and Trophy', objectPosition: 'center 30%' },
+  { src: '/images/skaters/marquee_rally_0080.jpg', alt: 'ISA Skaters Rally Flag March', objectPosition: 'center center' },
+  { src: '/images/skaters/marquee_speed_00637.jpg', alt: 'ISA Girls Speed Skating Team on Podium', objectPosition: 'center 35%' },
+  { src: '/images/skaters/marquee_speed_09789.jpg', alt: 'ISA Speed Skating Winners Podium Celebration', objectPosition: 'center 40%' },
+];
+
 export default function Home() {
   const [loaded, setLoaded] = useState(() => {
     if (typeof window !== 'undefined' && (window as any).__isaPreloaderSeen) {
@@ -16,7 +42,20 @@ export default function Home() {
     return false;
   });
   const [selectedProgram, setSelectedProgram] = useState<any>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const containerRef = useGSAPScroll();
+
+  // Auto slideshow swap every 5 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [currentSlide]);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  };
 
   useEffect(() => {
     const showPreloader = !loaded;
@@ -78,34 +117,93 @@ export default function Home() {
 
       <div className="scroll-content">
         <section className="hero" id="hero">
-          
 
-          <h1 className="hero-title">Indian Skating Academy</h1>
-          <div className="hero-divider" />
-
-          <p className="hero-tagline" style={{ opacity: 1, transition: 'opacity 1s ease 1.2s' }}>
-            Speed is the language &middot; The rink is the page
-          </p>
-
-          <div className="hero-cta reveal" style={{ opacity: 1, transition: 'none', display: 'flex', gap: '20px', marginTop: '48px' }}>
-            <Link href="/join" className="btn-pill" data-cursor-hover>Start Training</Link>
+          {/* Hero Fullscreen Slideshow (Auto 5-Second Crossfade, click anywhere to advance) */}
+          <div
+            className="hero-slideshow"
+            onClick={nextSlide}
+            style={{ opacity: 1, transition: 'opacity 1.5s ease 1s', cursor: 'pointer', pointerEvents: 'all' }}
+          >
+            {heroSlides.map((slide, idx) => (
+              <div
+                key={slide.src}
+                className={`hero-slide ${idx === currentSlide ? 'active' : ''}`}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  opacity: idx === currentSlide ? 1 : 0,
+                  transform: idx === currentSlide ? 'scale(1)' : 'scale(1.04)',
+                  transition: 'opacity 1.2s ease-in-out, transform 5s ease-out',
+                  pointerEvents: 'none',
+                }}
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                  }}
+                />
+              </div>
+            ))}
           </div>
 
-          <div className="hero-marquee" style={{ opacity: 1, transition: 'opacity 1.5s ease 2s' }}>
-            <div className="marquee-track">
-              {[1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4].map((num, idx) => (
-                <div key={idx} className="marquee-item">
-                  <img src={`/images/skater${num}.png`} alt={`Skater ${num}`} />
-                </div>
-              ))}
-            </div>
-          </div>
+
 
           <div className="scroll-indicator">
             <div className="scroll-mouse">
               <div className="scroll-wheel" />
             </div>
             <span>Scroll to explore</span>
+          </div>
+        </section>
+
+        {/* ── ACADEMY TITLE & WELCOME (CLEANLY BELOW HERO IMAGES) ── */}
+        <section className="hero-title-section" style={{
+          padding: '64px 24px 60px',
+          textAlign: 'center',
+          background: 'var(--bg-primary)',
+          borderBottom: '1px solid var(--glass-border, rgba(0, 123, 184, 0.12))',
+          position: 'relative',
+        }}>
+          <div className="container" style={{ maxWidth: '960px', margin: '0 auto' }}>
+            <h1 style={{
+              fontFamily: 'var(--font-display, "Space Grotesk", sans-serif)',
+              fontSize: 'clamp(36px, 5.2vw, 64px)',
+              fontWeight: 800,
+              letterSpacing: '-0.025em',
+              color: 'var(--text-primary, #0E1B2C)',
+              lineHeight: 1.15,
+              marginBottom: '16px',
+            }}>
+              Indian Skating <span className="accent">Academy</span>
+            </h1>
+
+            <p style={{
+              fontSize: 'clamp(16px, 2vw, 20px)',
+              color: 'var(--text-secondary, #4A5568)',
+              fontWeight: 500,
+              letterSpacing: '0.04em',
+              marginBottom: '32px',
+              maxWidth: '660px',
+              marginLeft: 'auto',
+              marginRight: 'auto',
+            }}>
+              Speed is the language &middot; The rink is the page
+            </p>
+
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
+              <Link href="/join" className="btn-pill" data-cursor-hover style={{ padding: '14px 34px', fontSize: '15px' }}>
+                Start Training
+              </Link>
+              <Link href="/about" className="btn-pill btn-pill--outline" data-cursor-hover style={{ padding: '14px 34px', fontSize: '15px' }}>
+                Explore Legacy
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -146,9 +244,14 @@ export default function Home() {
         {/* SECONDARY MARQUEE */}
         <div className="content-marquee reveal" style={{ opacity: 1, transition: 'none' }}>
           <div className="content-marquee-track">
-            {[5, 6, 7, 8, 5, 6, 7, 8, 5, 6, 7, 8].map((num, idx) => (
+            {[...skaterMarqueeItems, ...skaterMarqueeItems].map((item, idx) => (
               <div key={idx} className="content-marquee-item">
-                <img src={`/images/skater${num}.png`} alt={`Skater ${num}`} />
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  style={{ objectPosition: item.objectPosition }}
+                  loading="lazy"
+                />
               </div>
             ))}
           </div>
@@ -179,7 +282,7 @@ export default function Home() {
                     <div className="coach-preview" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '10px', justifyContent: 'center' }}>
                       {coach?.image && (
                         <div className="coach-thumb" style={{ width: '28px', height: '28px', borderRadius: '50%', overflow: 'hidden', border: '1px solid var(--blue-glow)' }}>
-                          <img src={coach.image} alt={coach.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={coach.image} alt={coach.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: (coach as any).objectPosition || 'center 18%' }} />
                         </div>
                       )}
                       <span style={{ margin: 0 }}>{prog.coach}</span>
@@ -236,6 +339,7 @@ export default function Home() {
                   src={coaches.find(c => c.name === selectedProgram.coach)?.image}
                   alt={selectedProgram.coach}
                   className="expanded-coach-img"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: (coaches.find(c => c.name === selectedProgram.coach) as any)?.objectPosition || 'center 18%' }}
                 />
                 <div className="coach-overlay-info">
                   <h4>{selectedProgram.coach}</h4>

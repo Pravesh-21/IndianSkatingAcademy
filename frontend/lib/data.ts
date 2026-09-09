@@ -13,10 +13,10 @@ export const stats = [
 ];
 
 export const coaches = [
-  { initials: 'GB', name: 'Gajendra Bansod', image: '/images/coach_arjun.png', role: 'Head Coach · Speed Skating', bio: 'Former national champion with 15 years of competitive experience. Trained 40+ state-level athletes.' },
-  { initials: 'LM', name: 'Laxmikant Mate', image: '/images/coach_laxmikant.png', role: 'Lead · Artistic Freestyle', bio: 'International medalist and choreographer. Specializes in artistic expression and technical precision.' },
-  { initials: 'NM', name: 'Neer Murarkar', image: '/images/coach_vikram.png', role: 'Senior Coach · Slalom', bio: 'Asia-level slalom champion. Pioneer of modern slalom techniques in Indian competitive skating.' },
-  { initials: 'MUA', name: 'Mohammad Uzair Ansari', image: '/images/coach_ravi.png', role: 'Pro · Aggressive Skating', bio: 'Specialist in street and park disciplines. Known for technical rail tricks and high-impact aerials.' },
+  { initials: 'GB', name: 'Gajendra Bansod', image: '/images/directors/gajendra_bansod_director.jpg', objectPosition: 'center 18%', role: 'Founder & Director · Indian Skating Academy', bio: 'Founder and Director of Indian Skating Academy. A visionary in Indian inline skating with over 15 years of experience, he has trained 250+ athletes and pioneered competitive skating in the region. Former national champion who has built ISA into India\'s premier skating institution.' },
+  { initials: 'LM', name: 'Laxmikant Mate', image: '/images/staff/laxmikant.jpg', objectPosition: 'center 18%', role: 'Lead · Artistic Freestyle', bio: 'International medalist and choreographer. Specializes in artistic expression and technical precision.' },
+  { initials: 'NM', name: 'Neer Murarkar', image: '/images/staff/neer.jpg', objectPosition: 'center 18%', role: 'Senior Coach · Slalom', bio: 'Asia-level slalom champion. Pioneer of modern slalom techniques in Indian competitive skating.' },
+  { initials: 'MUA', name: 'Mohammad Uzair Ansari', image: '/images/staff/mohammed_uzair.jpg', objectPosition: 'center 18%', role: 'Pro · Aggressive Skating', bio: 'Specialist in street and park disciplines. Known for technical rail tricks and high-impact aerials.' },
 ];
 
 export const benefits = [
