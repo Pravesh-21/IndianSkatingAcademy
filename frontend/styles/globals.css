@@ -55,7 +55,11 @@
   --chrome-dark: var(--text-muted);
   --obsidian-muted: var(--text-muted);
 
-  /* Typography — injected via next/font/google on html element:\n     --font-display (Syne), --font-wordmark (Space Grotesk),\n     --font-body (Inter), --font-mono (JetBrains Mono) */
+  /* Typography */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-wordmark: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
   /* Spacing */
   --section-pad: clamp(60px, 8vw, 120px);
@@ -139,7 +143,6 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
-  cursor: none;
   position: relative;
 }
 
@@ -149,7 +152,6 @@ a {
 }
 
 button {
-  cursor: none;
   font-family: inherit;
 }
 
@@ -170,9 +172,24 @@ ol {
   list-style: none;
 }
 
-/* Hide default cursor globally */
-* {
-  cursor: none !important;
+/* Custom cursor enabled only on desktop with fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  body, button, a, * {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none) or (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+  button, a {
+    cursor: pointer;
+  }
+  .custom-cursor,
+  .custom-cursor-canvas {
+    display: none !important;
+  }
 }
 
 /* --- Static Background System --- */
@@ -1930,23 +1947,37 @@ html[data-theme="light"] .marquee-item:hover img {
   justify-content: flex-start;
   align-items: center;
   margin-top: -120px;
-}
-
+.coaches-grid,
 .coaches-scroll {
-  display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  padding: 40px 0 0;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 30px 0 0;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
 }
 
-.coaches-scroll::-webkit-scrollbar {
-  display: none;
+@media (max-width: 1100px) {
+  .coaches-grid,
+  .coaches-scroll {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .coaches-grid,
+  .coaches-scroll {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px 0 0;
+  }
 }
 
 .coach-card {
-  flex: 0 0 360px;
-  height: 480px;
+  width: 100%;
+  min-height: 480px;
   background: var(--glass-bg);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
@@ -1954,9 +1985,10 @@ html[data-theme="light"] .marquee-item:hover img {
   border-radius: 24px;
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
   transition: all 0.5s var(--ease-out-expo);
-  opacity: 0;
-  transform: translateX(60px);
+  opacity: 1;
 }
 
 .coach-card::before {
@@ -3094,13 +3126,8 @@ html[data-theme="light"] .program-card:hover {
     padding-right: 0;
   }
 
-  .coaches-scroll {
-    gap: 16px;
-  }
-
   .coach-card {
-    flex: 0 0 280px;
-    height: 400px;
+    min-height: 440px;
   }
 
   .footer-top {
@@ -3515,10 +3542,21 @@ html[data-theme="light"] .program-overlay {
 }
 
 .value-icon {
-  font-size: 40px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--blue-dim);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.08em;
   margin-bottom: 24px;
-  display: block;
-  filter: drop-shadow(0 0 10px rgba(0, 194, 255, 0.3));
+  box-shadow: 0 0 20px rgba(0, 194, 255, 0.1);
 }
 
 .value-title {
@@ -5805,32 +5843,48 @@ html[data-theme="light"] .nav-hamburger:hover {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .testimonials-carousel-track {
   display: flex;
+  width: 100%;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
 .testimonials-carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
   min-width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 0;
-  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .testimonial-home-card {
-  padding: clamp(40px, 6vw, 80px) clamp(32px, 8vw, 100px);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 4vw, 64px);
   text-align: center;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .testimonial-quote-mark {
   font-family: Georgia, serif;
-  font-size: 100px;
-  line-height: 0.6;
-  color: var(--blue-dim, rgba(0,194,255,0.1));
-  margin-bottom: 28px;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 0.8;
+  color: var(--blue-dim, rgba(0,194,255,0.15));
+  margin-bottom: 16px;
   user-select: none;
   pointer-events: none;
   display: block;
@@ -5840,41 +5894,48 @@ html[data-theme="light"] .nav-hamburger:hover {
   display: flex;
   justify-content: center;
   gap: 4px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .testimonial-star {
   color: #F5A623;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .testimonial-home-text {
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: clamp(15px, 1.8vw, 19px);
   color: var(--text-primary);
-  line-height: 1.75;
-  max-width: 700px;
-  margin: 0 auto 40px;
+  line-height: 1.7;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto 28px;
   font-style: italic;
   font-weight: 400;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
 }
 
 .testimonial-home-author {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .testimonial-author-avatar {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--blue), var(--green));
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display, sans-serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   color: #fff;
   flex-shrink: 0;
@@ -5885,13 +5946,13 @@ html[data-theme="light"] .nav-hamburger:hover {
   font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   text-align: left;
 }
 
 .testimonial-author-role {
   font-family: var(--font-mono, monospace);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--blue);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -5931,5 +5992,380 @@ html[data-theme="light"] .nav-hamburger:hover {
   }
   .testimonial-home-card {
     padding: 40px 24px;
+  }
+}
+
+/* ==============================================
+   HUD & TELEMETRY DESIGN SYSTEM
+   ============================================== */
+
+.hud-readout-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--blue-dim);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(0, 194, 255, 0.08);
+  max-width: 100%;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.hud-beacon {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+  flex-shrink: 0;
+  animation: hudBeaconPulse 2s infinite ease-in-out;
+}
+
+@keyframes hudBeaconPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.hud-metric-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.hud-metric-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(0, 194, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
+.hud-metric-tag strong {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Upgraded Location Card */
+.location-card-upgraded {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s var(--ease-out-expo);
+  overflow: hidden;
+}
+
+.location-card-upgraded::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.location-card-upgraded:hover {
+  border-color: rgba(0, 194, 255, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 30px rgba(0, 194, 255, 0.1);
+}
+
+.location-card-upgraded:hover::before {
+  opacity: 1;
+}
+
+.location-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.location-sys-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.1em;
+}
+
+.location-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 24px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+}
+
+.location-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.location-spec-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.location-spec-val {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==============================================
+   COMPREHENSIVE MOBILE RESPONSIVENESS POLISH
+   ============================================== */
+
+@media (max-width: 768px) {
+  /* Navigation & Mobile Menu */
+  .nav-mobile-overlay {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-mobile-menu {
+    padding: 84px 20px 40px;
+    gap: 6px;
+  }
+
+  .nav-mobile-link {
+    padding: 14px 18px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+
+  .nav-mobile-link.nav-mobile-link--highlight {
+    background: linear-gradient(135deg, var(--blue), #007bb8);
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 18px var(--blue-glow);
+    margin-top: 6px;
+  }
+
+  .nav-mobile-link.nav-mobile-link--highlight .nav-mobile-link-arrow {
+    opacity: 1;
+    color: #ffffff;
+  }
+
+  /* HUD Readout Pills on Mobile */
+  .hud-readout-pill {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* Section Padding & Headers */
+  .page-hero {
+    padding: 96px 20px 36px;
+  }
+
+  .page-hero .section-heading {
+    font-size: clamp(28px, 6vw, 42px);
+  }
+
+  .page-hero-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Hero Section Title Block on Mobile */
+  .hero-title-section {
+    padding: 44px 18px 40px !important;
+  }
+
+  /* Grid Defenses against Overflow */
+  .events-grid,
+  .locations-grid,
+  .benefits-grid,
+  .testimonials-grid,
+  .programs-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  .event-card,
+  .location-card-upgraded,
+  .benefit-card,
+  .program-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  /* Testimonials Carousel on Mobile */
+  .testimonials-carousel {
+    border-radius: 20px;
+  }
+
+  .testimonials-carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .testimonial-home-card {
+    padding: 28px 16px 32px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .testimonial-quote-mark {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  .testimonial-stars-row {
+    margin-bottom: 16px;
+  }
+
+  .testimonial-home-text {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 auto 24px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .testimonial-home-author {
+    gap: 12px;
+  }
+
+  .testimonial-author-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .testimonial-author-name {
+    font-size: 15px;
+  }
+
+  .testimonial-author-role {
+    font-size: 11px;
+  }
+
+  /* 3D Gallery Cylinders on Mobile: keep height manageable so page scrolls */
+  .gallery-row-wrapper div[style*="height: 85vh"],
+  .gallery-row-wrapper div[style*="height:85vh"] {
+    height: 60vh !important;
+  }
+
+  .gallery-row-label {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Location Card Specs single column */
+  .location-specs-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px;
+    margin: 16px 0 20px;
+  }
+
+  .location-card-upgraded {
+    padding: 22px 16px;
+  }
+
+  /* Program Modal Popup on Mobile */
+  .program-expanded-card {
+    max-height: 88vh;
+    border-radius: 20px;
+    margin: 16px;
+  }
+
+  .expanded-left {
+    height: 200px !important;
+  }
+
+  .expanded-right {
+    padding: 22px 18px 28px !important;
+  }
+
+  .expanded-title {
+    font-size: 22px !important;
+  }
+
+  .card-close {
+    top: 12px !important;
+    right: 12px !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 20px !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Core Values Card on Mobile */
+  .values-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .value-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .value-title {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .value-desc {
+    font-size: 14px;
+  }
+
+  /* Director Card on About Page */
+  .director-section {
+    padding-top: 72px !important;
+    padding-bottom: 24px !important;
+  }
+
+  .director-stats-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
   }
 }

@@ -56,20 +56,24 @@ export default function GalleryPage() {
 
   return (
     <main className="page-wrapper" ref={containerRef as any}>
-      <section className="section" id="gallery" style={{ paddingBottom: 0, paddingTop: '0px', textAlign: 'center', marginTop: '-50px' }}>
-        <p className="section-label reveal">Our Moments</p>
-        <h2 className="section-heading reveal">
+      <section className="page-hero" id="gallery" style={{ paddingBottom: '20px' }}>
+        <div className="hud-readout-pill reveal">
+          <span className="hud-beacon" />
+          SYS_ID: ISA-VIS-ARCHIVE ◆ 3D MULTI-AXIS ENGINE ◆ 32 CURATED MOMENTS
+        </div>
+        <p className="section-label reveal">Visual Archive</p>
+        <h1 className="section-heading reveal">
           Academy <span className="accent">Gallery</span>
-        </h2>
-        <p className="reveal" style={{ color: 'var(--chrome)', marginTop: '10px', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto' }}>
-          Explore the energy and discipline at Indian Skating Academy. Scroll or drag to navigate through our 3D moments.
+        </h1>
+        <p className="page-hero-subtitle reveal">
+          Explore the speed, precision, and championship discipline at Indian Skating Academy. Drag or scroll each cylinder to navigate in 3D.
         </p>
       </section>
 
       {/* Speed Skating Row */}
       <section className="gallery-row-wrapper reveal" style={{ marginTop: '20px' }}>
         <div className="gallery-row-label">
-          <span className="gallery-row-tag">⚡</span>
+          <span className="gallery-row-tag" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700 }}>AXIS // 01</span>
           <span>Speed Skating</span>
         </div>
         <div style={{ height: '85vh', position: 'relative' }}>
@@ -87,7 +91,7 @@ export default function GalleryPage() {
       {/* Artistic Freestyle Row */}
       <section className="gallery-row-wrapper reveal" style={{ marginTop: '40px' }}>
         <div className="gallery-row-label">
-          <span className="gallery-row-tag">🎭</span>
+          <span className="gallery-row-tag" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700 }}>AXIS // 02</span>
           <span>Artistic Freestyle</span>
         </div>
         <div style={{ height: '85vh', position: 'relative' }}>
@@ -105,7 +109,7 @@ export default function GalleryPage() {
       {/* Events & Rallies Row */}
       <section className="gallery-row-wrapper reveal" style={{ marginTop: '40px' }}>
         <div className="gallery-row-label">
-          <span className="gallery-row-tag">🏆</span>
+          <span className="gallery-row-tag" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700 }}>AXIS // 03</span>
           <span>Events &amp; Rallies</span>
         </div>
         <div style={{ height: '85vh', position: 'relative' }}>
@@ -123,7 +127,7 @@ export default function GalleryPage() {
       {/* Training & Facilities Row */}
       <section className="gallery-row-wrapper reveal" style={{ marginTop: '40px', marginBottom: '60px' }}>
         <div className="gallery-row-label">
-          <span className="gallery-row-tag">🏋️</span>
+          <span className="gallery-row-tag" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700 }}>AXIS // 04</span>
           <span>Training &amp; Facilities</span>
         </div>
         <div style={{ height: '85vh', position: 'relative' }}>

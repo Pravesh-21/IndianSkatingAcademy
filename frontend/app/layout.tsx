@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Montserrat, JetBrains_Mono } from "next/font/google";
 import "../styles/globals.css";
 import Providers from "@/components/Providers";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -13,38 +12,6 @@ import Particles from "@/components/Particles";
 // TODO (domain): Once custom domain is live, replace this constant throughout.
 // e.g. "https://isaonline.in" or your actual domain.
 const SITE_URL = "https://indian-skating-academy.vercel.app";
-
-// Display headings — sharp, geometric, modern technical style
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-// Wordmark fallback
-const spaceGroteskWordmark = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-wordmark",
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-// Body text — bold, premium, highly readable sports sans-serif
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-// Monospace — technical labels and data
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["300", "400", "500"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -173,12 +140,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${spaceGroteskWordmark.variable} ${montserrat.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"

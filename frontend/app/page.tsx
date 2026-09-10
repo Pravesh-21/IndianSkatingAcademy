@@ -36,21 +36,42 @@ const skaterMarqueeItems = [
 
 function TestimonialsSection() {
   const [active, setActive] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   useEffect(() => {
     const t = setInterval(() => setActive(prev => (prev + 1) % testimonials.length), 5000);
     return () => clearInterval(t);
   }, []);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (diff > 45) {
+      setActive(prev => (prev + 1) % testimonials.length);
+    } else if (diff < -45) {
+      setActive(prev => (prev - 1 + testimonials.length) % testimonials.length);
+    }
+    setTouchStartX(null);
+  };
+
   return (
     <section className="testimonials-home-section section" id="testimonials-home" style={{ minHeight: 'auto', padding: 'var(--section-pad)' }}>
       <div className="container" style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: '64px' }}>
           <p className="section-label reveal">What Champions Say</p>
-          <h2 className="section-heading reveal">Trusted by <span className="accent">500+ Families</span></h2>
+          <h2 className="section-heading reveal">Trusted by Families <span className="accent">Across Nagpur</span></h2>
         </div>
 
-        <div className="testimonials-carousel">
+        <div
+          className="testimonials-carousel"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div className="testimonials-carousel-track" style={{ transform: `translateX(-${active * 100}%)` }}>
             {testimonials.map((t, i) => (
               <div key={t.author} className="testimonials-carousel-slide">

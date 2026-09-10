@@ -101,6 +101,14 @@ export default function CustomCursor() {
   }
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+      if (cursorRef.current) cursorRef.current.style.display = 'none';
+      if (ringRef.current) ringRef.current.style.display = 'none';
+      if (ring2Ref.current) ring2Ref.current.style.display = 'none';
+      if (canvasRef.current) canvasRef.current.style.display = 'none';
+      return;
+    }
+
     const cursor = cursorRef.current;
     const ring   = ringRef.current;
     const ring2  = ring2Ref.current;

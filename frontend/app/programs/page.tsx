@@ -13,11 +13,15 @@ export default function ProgramsPage() {
     <main className="page-wrapper" ref={containerRef as any}>
       {/* PROGRAMS */}
       <section className="programs-section section" id="programs">
-        <div className="programs-header">
+        <div className="programs-header" style={{ textAlign: 'center' }}>
+          <div className="hud-readout-pill reveal">
+            <span className="hud-beacon" />
+            SYS_ID: ISA-TRN-MATRIX ◆ 4 DISCIPLINES ◆ MON–SAT BATCHES
+          </div>
           <p className="section-label reveal">Disciplines</p>
-          <h2 className="section-heading reveal">
+          <h1 className="section-heading reveal">
             Choose Your <span className="accent">Path</span>
-          </h2>
+          </h1>
         </div>
         <div className="programs-grid">
           {programs.map((prog, i) => {
@@ -29,6 +33,10 @@ export default function ProgramsPage() {
                 onClick={() => setSelectedProgram({ ...prog, coach })}
                 data-cursor-hover
               >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', color: 'var(--blue)' }}>
+                  <span>SYS_PRG // 0{i + 1}</span>
+                  <span style={{ color: 'var(--text-muted)' }}>{prog.level}</span>
+                </div>
                 <h3 className="program-name">{prog.name}</h3>
                 <div className="program-meta">
                   <span>{prog.ages}</span>
@@ -51,11 +59,17 @@ export default function ProgramsPage() {
 
       {/* COACHES */}
       <section className="coaches-section section" id="coaches">
-        <p className="section-label reveal">The Team</p>
-        <h2 className="section-heading reveal">
-          Meet the <span className="accent">Coaches</span>
-        </h2>
-        <div className="coaches-scroll">
+        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+          <div className="hud-readout-pill reveal">
+            <span className="hud-beacon" />
+            SYS_ID: ISA-COACH-DOSSIER ◆ 4 LEAD SPECIALISTS
+          </div>
+          <p className="section-label reveal">The Team</p>
+          <h2 className="section-heading reveal">
+            Meet the <span className="accent">Coaches</span>
+          </h2>
+        </div>
+        <div className="coaches-grid coaches-scroll">
           {coaches.map((coach, i) => (
             <div key={coach.name} className="coach-card reveal">
               <div className="coach-image">

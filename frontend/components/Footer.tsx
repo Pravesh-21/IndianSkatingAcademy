@@ -55,6 +55,7 @@ export default function Footer() {
               <h4>Academy</h4>
               <Link href="/about" onClick={handleLinkClick}>About Us</Link>
               <Link href="/programs" onClick={handleLinkClick}>Programs</Link>
+              <Link href="/events" onClick={handleLinkClick}>Events</Link>
               <Link href="/gallery" onClick={handleLinkClick}>Gallery</Link>
               <Link href="/locations" onClick={handleLinkClick}>Locations</Link>
             </div>

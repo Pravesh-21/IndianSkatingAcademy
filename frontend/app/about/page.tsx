@@ -58,6 +58,10 @@ export default function AboutPage() {
 
             {/* Right: Director Information Card */}
             <div className="rink-content" style={{ padding: 'clamp(28px, 4vw, 44px)' }}>
+              <div className="hud-readout-pill">
+                <span className="hud-beacon" />
+                SYS_ID: ISA-DIR-DOSSIER ◆ EST. 2011 ◆ NAGPUR HQ
+              </div>
               <p className="section-label">Leadership &amp; Vision</p>
               <h2 className="section-heading" style={{ marginBottom: '6px' }}>
                 Meet Our <span className="accent">Founder &amp; Director</span>
@@ -247,17 +251,17 @@ export default function AboutPage() {
           </div>
           <div className="values-grid">
             <div className="value-card reveal" data-number="01">
-              <span className="value-icon">💎</span>
+              <div className="value-icon">01</div>
               <h3 className="value-title">Excellence</h3>
               <p className="value-desc">We engineer champions through precision mechanics and elite training methodology, never settling for anything less than podium performance.</p>
             </div>
             <div className="value-card reveal" data-number="02">
-              <span className="value-icon">🛡️</span>
+              <div className="value-icon">02</div>
               <h3 className="value-title">Integrity</h3>
               <p className="value-desc">Character is our foundation. We cultivate sportsmanship and fair play, building athletes who are role models on and off the rink.</p>
             </div>
             <div className="value-card reveal" data-number="03">
-              <span className="value-icon">🤝</span>
+              <div className="value-icon">03</div>
               <h3 className="value-title">Community</h3>
               <p className="value-desc">ISA is a global family. We foster a culture of mutual respect and collective growth, supporting every skater&apos;s unique journey.</p>
             </div>
@@ -267,7 +271,11 @@ export default function AboutPage() {
 
       {/* ── BENEFITS ── */}
       <section className="benefits-section section" id="benefits">
-        <div className="benefits-header">
+        <div className="benefits-header" style={{ textAlign: 'center' }}>
+          <div className="hud-readout-pill reveal">
+            <span className="hud-beacon" />
+            SYS_ID: ISA-ATHLETIC-BENEFITS ◆ PHYSIOLOGICAL TELEMETRY
+          </div>
           <p className="section-label reveal">Why Skate?</p>
           <h2 className="section-heading reveal">
             Beyond the <span className="accent">Rink</span>

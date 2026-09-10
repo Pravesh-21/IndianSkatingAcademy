@@ -44,8 +44,9 @@ export default function Navigation() {
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
-    { href: '/gallery', label: 'Gallery' },
     { href: '/programs', label: 'Programs' },
+    { href: '/events', label: 'Events' },
+    { href: '/gallery', label: 'Gallery' },
     { href: '/locations', label: 'Locations' },
     { href: '/join', label: 'Enquiry' },
     { href: '/admission', label: 'Join', highlight: true },
@@ -106,7 +107,7 @@ export default function Navigation() {
             <Link
               key={link.href}
               href={link.href}
-              className={`nav-mobile-link${pathname === link.href ? ' active' : ''}`}
+              className={`nav-mobile-link${pathname === link.href ? ' active' : ''}${(link as any).highlight ? ' nav-mobile-link--highlight' : ''}`}
               onClick={() => setMenuOpen(false)}
               style={{ animationDelay: menuOpen ? `${0.05 + i * 0.05}s` : '0s' }}
               data-cursor-hover

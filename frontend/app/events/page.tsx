@@ -13,6 +13,10 @@ export default function EventsPage() {
     <main className="page-wrapper" ref={containerRef as any}>
       {/* Page Hero */}
       <section className="page-hero">
+        <div className="hud-readout-pill reveal">
+          <span className="hud-beacon" />
+          SYS_ID: ISA-EVT-SCHEDULE ◆ 2026 CALENDAR ◆ RACES & WORKSHOPS
+        </div>
         <p className="section-label reveal">What&apos;s Happening</p>
         <h2 className="section-heading reveal">
           Upcoming <span className="accent">Events</span>

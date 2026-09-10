@@ -53,7 +53,7 @@ export function useGSAPScroll() {
 
       // --- Staggered card entrance within grids ---
       const grids = el.querySelectorAll(
-        '.programs-grid, .benefits-grid, .locations-grid, .testimonials-grid, .values-grid, .stats-grid, .coaches-scroll, .events-grid'
+        '.programs-grid, .benefits-grid, .locations-grid, .testimonials-grid, .values-grid, .stats-grid, .coaches-scroll, .coaches-grid, .events-grid'
       );
       grids.forEach((grid) => {
         const cards = grid.querySelectorAll('.reveal');
