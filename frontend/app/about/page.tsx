@@ -281,7 +281,7 @@ export default function AboutPage() {
               onClick={() => setSelectedBenefit(benefit)}
             >
               <span className="benefit-number">0{i + 1}</span>
-              <div className="benefit-icon">{benefit.icon}</div>
+              <div className="benefit-icon" style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', fontWeight: 700, color: 'var(--blue)', letterSpacing: '0.08em' }}>{benefit.icon}</div>
               <h3 className="benefit-title">{benefit.title}</h3>
               <p className="benefit-desc">{benefit.desc}</p>
               <div style={{ marginTop: '20px', fontSize: '12px', color: 'var(--blue)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
@@ -330,7 +330,7 @@ export default function AboutPage() {
               onClick={(e) => e.stopPropagation()}
             >
               <button className="card-close" onClick={() => setSelectedBenefit(null)}>×</button>
-              <span className="benefit-expanded-icon">{selectedBenefit.icon}</span>
+              <span className="benefit-expanded-icon" style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', fontWeight: 700, color: 'var(--blue)', letterSpacing: '0.1em', background: 'var(--blue-dim)', border: '1px solid var(--glass-border)', padding: '8px 14px', borderRadius: '8px' }}>{selectedBenefit.icon}</span>
               <h2 className="benefit-expanded-title">{selectedBenefit.title}</h2>
               <p className="benefit-expanded-desc">{selectedBenefit.desc}</p>
               <div className="benefit-importance">

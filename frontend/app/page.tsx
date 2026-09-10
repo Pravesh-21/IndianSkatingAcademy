@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Preloader from '@/components/Preloader';
 import gsap from 'gsap';
 import { useGSAPScroll } from '@/hooks/useGSAPScroll';
-import { programs, coaches } from '@/lib/data';
+import { programs, coaches, testimonials } from '@/lib/data';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -33,6 +33,65 @@ const skaterMarqueeItems = [
   { src: '/images/skaters/marquee_speed_00637.jpg', alt: 'ISA Girls Speed Skating Team on Podium', objectPosition: 'center 35%' },
   { src: '/images/skaters/marquee_speed_09789.jpg', alt: 'ISA Speed Skating Winners Podium Celebration', objectPosition: 'center 40%' },
 ];
+
+function TestimonialsSection() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setActive(prev => (prev + 1) % testimonials.length), 5000);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <section className="testimonials-home-section section" id="testimonials-home" style={{ minHeight: 'auto', padding: 'var(--section-pad)' }}>
+      <div className="container" style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+          <p className="section-label reveal">What Champions Say</p>
+          <h2 className="section-heading reveal">Trusted by <span className="accent">500+ Families</span></h2>
+        </div>
+
+        <div className="testimonials-carousel">
+          <div className="testimonials-carousel-track" style={{ transform: `translateX(-${active * 100}%)` }}>
+            {testimonials.map((t, i) => (
+              <div key={t.author} className="testimonials-carousel-slide">
+                <div className="testimonial-home-card">
+                  <div className="testimonial-quote-mark">"</div>
+                  <div className="testimonial-stars-row">
+                    {Array.from({ length: t.rating }).map((_, si) => (
+                      <span key={si} className="testimonial-star">★</span>
+                    ))}
+                  </div>
+                  <p className="testimonial-home-text">{t.text}</p>
+                  <div className="testimonial-home-author">
+                    <div className="testimonial-author-avatar">
+                      {t.author.split(' ').map(w => w[0]).join('').slice(0, 2)}
+                    </div>
+                    <div>
+                      <div className="testimonial-author-name">{t.author}</div>
+                      <div className="testimonial-author-role">{(t as any).role}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Navigation dots */}
+        <div className="testimonials-dots">
+          {testimonials.map((_, i) => (
+            <button
+              key={i}
+              className={`testimonials-dot${i === active ? ' active' : ''}`}
+              onClick={() => setActive(i)}
+              aria-label={`Go to testimonial ${i + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   const [loaded, setLoaded] = useState(() => {
@@ -275,7 +334,7 @@ export default function Home() {
                   onClick={() => setSelectedProgram(prog)}
                   style={{ cursor: 'pointer' }}
                 >
-                  <div className="program-icon">{prog.icon}</div>
+                  <div className="program-icon" style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'var(--blue-dim)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--blue)', letterSpacing: '0.05em' }}>{prog.icon}</div>
                   <h3 className="program-name">{prog.name}</h3>
                   <div className="program-meta">
                     <span>{prog.ages}</span>
@@ -299,6 +358,69 @@ export default function Home() {
             </Link>
           </div>
         </section>
+
+        {/* ── PRICING & SCHEDULES ── */}
+        <section className="pricing-section section" id="pricing">
+          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
+            <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+              <p className="section-label reveal">Transparent Pricing</p>
+              <h2 className="section-heading reveal">Program <span className="accent">Fees & Schedule</span></h2>
+              <p className="section-body reveal" style={{ maxWidth: '560px', margin: '16px auto 0' }}>
+                All programs run Monday through Saturday. Trial sessions available — contact us to book yours.
+              </p>
+            </div>
+            <div className="pricing-grid">
+              {programs.map((prog, i) => (
+                <div key={prog.name} className="pricing-card reveal">
+                  <div className="pricing-card-header">
+                    <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'var(--blue-dim)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--blue)', letterSpacing: '0.05em', flexShrink: 0 }}>
+                      {prog.icon}
+                    </div>
+                    <div>
+                      <h3 className="pricing-name">{prog.name}</h3>
+                      <span className="pricing-level">{(prog as any).level}</span>
+                    </div>
+                  </div>
+                  <div className="pricing-fee">
+                    <span className="pricing-amount">{(prog as any).fee}</span>
+                    <span className="pricing-period">per athlete</span>
+                  </div>
+                  <div className="pricing-schedule">
+                    <div className="pricing-schedule-row">
+                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v2M11 1v2M2 7h12"/></svg>
+                      <span>{prog.days}</span>
+                    </div>
+                    <div className="pricing-schedule-row">
+                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 2"/></svg>
+                      <span>{(prog as any).time}</span>
+                    </div>
+                    <div className="pricing-schedule-row">
+                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><path d="M8 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 14a5 5 0 0 1 10 0"/></svg>
+                      <span>{prog.ages}</span>
+                    </div>
+                  </div>
+                  <ul className="pricing-highlights">
+                    {((prog as any).highlights || []).map((h: string) => (
+                      <li key={h}>
+                        <span className="pricing-check">✓</span>
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/join" className="btn-pill" style={{ marginTop: '24px', width: '100%', justifyContent: 'center', fontSize: '14px', padding: '12px 24px' }}>
+                    Book a Trial Session
+                  </Link>
+                </div>
+              ))}
+            </div>
+            <p className="reveal" style={{ textAlign: 'center', marginTop: '40px', fontSize: '14px', color: 'var(--chrome-dark)', fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>
+              * Fees are indicative. Final pricing depends on batch & level. Contact us for a custom quote.
+            </p>
+          </div>
+        </section>
+
+        {/* ── TESTIMONIALS ── */}
+        <TestimonialsSection />
 
         {/* CTA */}
         <section className="cta-section section" id="join-cta">

@@ -29,7 +29,7 @@ export default function ProgramsPage() {
                 onClick={() => setSelectedProgram({ ...prog, coach })}
                 data-cursor-hover
               >
-                <div className="program-icon">{prog.icon}</div>
+                <div className="program-icon" style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'var(--blue-dim)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--blue)', letterSpacing: '0.05em' }}>{prog.icon}</div>
                 <h3 className="program-name">{prog.name}</h3>
                 <div className="program-meta">
                   <span>{prog.ages}</span>

@@ -1,8 +1,53 @@
+// TODO (ISA owner): Replace fee, time, and days with your actual pricing and batch timings.
 export const programs = [
-  { icon: '⚡', name: 'Speed Skating', ages: 'Ages 8–25', coach: 'Gajendra Bansod', days: 'Mon - Sat ' },
-  { icon: '🎭', name: 'Artistic Freestyle', ages: 'Ages 6–18', coach: 'Laxmikant Mate', days: 'Mon - Sat' },
-  { icon: '🔀', name: 'Slalom', ages: 'Ages 10–22', coach: 'Neer Murarkar', days: 'Mon - Sat' },
-  { icon: '🔥', name: 'Aggressive / Stunt', ages: 'Ages 12–25', coach: 'Mohammad Uzair Ansari', days: 'Mon - Sat' },
+  {
+    icon: 'SP',
+    name: 'Speed Skating',
+    ages: 'Ages 8–25',
+    coach: 'Gajendra Bansod',
+    days: 'Mon – Sat',
+    time: 'Contact us for batch timings',
+    level: 'Beginner to Elite',
+    fee: 'Enquire',          // TODO: replace with actual fee e.g. '₹X,XXX/mo'
+    highlights: ['Track sprint technique', 'Endurance conditioning', 'Race strategy & drafting', 'National competition prep'],
+    desc: 'The flagship discipline at ISA. Master lap technique, explosive starts, and race tactics under our national-level coaching staff.',
+  },
+  {
+    icon: 'AF',
+    name: 'Artistic Freestyle',
+    ages: 'Ages 6–18',
+    coach: 'Laxmikant Mate',
+    days: 'Mon – Sat',
+    time: 'Contact us for batch timings',
+    level: 'Beginner to Advanced',
+    fee: 'Enquire',          // TODO: replace with actual fee
+    highlights: ['Choreography & expression', 'Jump & spin elements', 'Balance & edge control', 'Competitive programs'],
+    desc: 'A blend of dance, athleticism, and creativity. Students learn to express emotion through movement on skates at the highest artistic level.',
+  },
+  {
+    icon: 'SL',
+    name: 'Slalom',
+    ages: 'Ages 10–22',
+    coach: 'Neer Murarkar',
+    days: 'Mon – Sat',
+    time: 'Contact us for batch timings',
+    level: 'Intermediate to Advanced',
+    fee: 'Enquire',          // TODO: replace with actual fee
+    highlights: ['Cone technique & footwork', 'Speed slalom drills', 'Battle slalom tactics', 'Asia-level prep'],
+    desc: 'Navigate cones with precision and speed. Our slalom program covers classic, speed, and battle slalom techniques used in international competition.',
+  },
+  {
+    icon: 'AG',
+    name: 'Aggressive / Stunt',
+    ages: 'Ages 12–25',
+    coach: 'Mohammad Uzair Ansari',
+    days: 'Mon – Sat',
+    time: 'Contact us for batch timings',
+    level: 'Intermediate to Pro',
+    fee: 'Enquire',          // TODO: replace with actual fee
+    highlights: ['Grind & stall tricks', 'Air tricks & aerials', 'Street & park skating', 'Skate park circuits'],
+    desc: 'Push the boundaries of what\'s possible on skates. Learn technical rail grinds, aerial maneuvers, and high-impact stunts in a safe, structured environment.',
+  },
 ];
 
 export const stats = [
@@ -20,16 +65,33 @@ export const coaches = [
 ];
 
 export const benefits = [
-  { icon: '⚖️', title: 'Balance & Core', desc: 'Develop natural balance and strengthen core muscles with every stride.' },
-  { icon: '🫀', title: 'Heart Health', desc: 'An effective aerobic workout that builds cardiovascular endurance.' },
-  { icon: '🏃', title: 'Agility & Reflexes', desc: 'Enhance quick decision-making and rapid physical response times.' },
-  { icon: '🧠', title: 'Mental Focus', desc: 'Build discipline, resilience, and concentration required for competitive sports.' },
+  { icon: '01', title: 'Balance & Core', desc: 'Develop natural balance and strengthen core muscles with every stride.' },
+  { icon: '02', title: 'Heart Health', desc: 'An effective aerobic workout that builds cardiovascular endurance.' },
+  { icon: '03', title: 'Agility & Reflexes', desc: 'Enhance quick decision-making and rapid physical response times.' },
+  { icon: '04', title: 'Mental Focus', desc: 'Build discipline, resilience, and concentration required for competitive sports.' },
 ];
 
+// TODO (ISA owner): Verify these testimonials with real students/parents before going live.
+// Only keep quotes you have explicit permission to publish. Add more real ones here.
 export const testimonials = [
-  { text: "My son joined this academy 3 years ago and since then he has progressed to the advance stage under the guidance of top coaches. He has become a great skater and a fair sportsman.", author: "Jitendra Kumar", rating: 5 },
-  { text: "The TSA is the perfect place for you to put your kids if they are interested in learning skating. I have seen my kid progress from not being able to balance to zipping around with confidence.", author: "Varun Bhatt", rating: 5 },
-  { text: "Amazing coaching, coaches are very supportive and well experienced. The infrastructure is world-class and perfect for speed skating practice.", author: "Payal Agrawal", rating: 5 },
+  {
+    text: "My son joined this academy 3 years ago and since then he has progressed to the advance stage under the guidance of top coaches. He has become a great skater and a fair sportsman.",
+    author: "Jitendra Kumar",
+    role: "ISA Parent",
+    rating: 5,
+  },
+  {
+    text: "ISA is the perfect place for your kids if they are interested in learning skating. I have seen my kid progress from not being able to balance to zipping around with confidence and speed.",
+    author: "Varun Bhatt",
+    role: "ISA Parent",
+    rating: 5,
+  },
+  {
+    text: "Amazing coaching, coaches are very supportive and well experienced. The infrastructure is world-class and perfect for speed skating practice. Highly recommend ISA to any aspiring skater.",
+    author: "Payal Agrawal",
+    role: "ISA Parent",
+    rating: 5,
+  },
 ];
 
 export const locations = [

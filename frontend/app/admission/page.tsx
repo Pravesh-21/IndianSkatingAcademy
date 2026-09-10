@@ -11,10 +11,10 @@ type Step = 1 | 2 | 3 | 4;
 type PaymentStatus = 'idle' | 'loading' | 'success' | 'error';
 
 const DISCIPLINE_OPTIONS: { value: Discipline; label: string; icon: string; desc: string }[] = [
-  { value: 'speed',      label: 'Speed Skating',      icon: '⚡', desc: 'Race the wind on straightaways' },
-  { value: 'artistic',   label: 'Artistic Freestyle',  icon: '🌀', desc: 'Grace, spins & footwork' },
-  { value: 'slalom',     label: 'Slalom',              icon: '🏁', desc: 'Precision cone weaving' },
-  { value: 'aggressive', label: 'Aggressive / Stunt',  icon: '🔥', desc: 'Tricks, grinds & jumps' },
+  { value: 'speed',      label: 'Speed Skating',      icon: 'SP', desc: 'Race the wind on straightaways' },
+  { value: 'artistic',   label: 'Artistic Freestyle',  icon: 'AF', desc: 'Grace, spins & footwork' },
+  { value: 'slalom',     label: 'Slalom',              icon: 'SL', desc: 'Precision cone weaving' },
+  { value: 'aggressive', label: 'Aggressive / Stunt',  icon: 'AG', desc: 'Tricks, grinds & jumps' },
 ];
 
 const PLAN_OPTIONS = [
@@ -383,7 +383,7 @@ export default function AdmissionPage() {
                       onClick={() => { setDiscipline(d.value); setErrorMsg(''); }}
                       data-cursor-hover
                     >
-                      <span className="discipline-icon">{d.icon}</span>
+                      <span className="discipline-icon" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em' }}>{d.icon}</span>
                       <span className="discipline-name">{d.label}</span>
                       <span className="discipline-desc">{d.desc}</span>
                     </button>

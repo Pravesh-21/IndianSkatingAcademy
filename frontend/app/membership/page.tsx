@@ -42,17 +42,17 @@ const PLAN_OPTIONS = [
 ];
 
 const DISCIPLINE_LABELS: Record<string, string> = {
-  speed:      '⚡ Speed Skating',
-  artistic:   '🌀 Artistic Freestyle',
-  slalom:     '🏁 Slalom',
-  aggressive: '🔥 Aggressive / Stunt',
+  speed:      'Speed Skating',
+  artistic:   'Artistic Freestyle',
+  slalom:     'Slalom',
+  aggressive: 'Aggressive / Stunt',
 };
 
 const STATUS_CONFIG: Record<MemberStatus, { label: string; color: string; icon: string }> = {
-  active:    { label: 'Active',    color: 'var(--green)',  icon: '✅' },
-  expired:   { label: 'Expired',   color: 'var(--orange)', icon: '⏰' },
-  suspended: { label: 'Suspended', color: '#FF3B3B',       icon: '🚫' },
-  pending:   { label: 'Pending',   color: 'var(--chrome)', icon: '⏳' },
+  active:    { label: 'Active',    color: 'var(--green)',  icon: '●' },
+  expired:   { label: 'Expired',   color: 'var(--orange)', icon: '○' },
+  suspended: { label: 'Suspended', color: '#FF3B3B',       icon: '✕' },
+  pending:   { label: 'Pending',   color: 'var(--chrome)', icon: '~' },
 };
 
 declare global {
