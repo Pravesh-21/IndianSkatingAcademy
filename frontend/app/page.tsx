@@ -364,9 +364,9 @@ export default function Home() {
           <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
             <div style={{ textAlign: 'center', marginBottom: '64px' }}>
               <p className="section-label reveal">Transparent Pricing</p>
-              <h2 className="section-heading reveal">Program <span className="accent">Fees & Schedule</span></h2>
+              <h2 className="section-heading reveal">Programs <span className="accent">Schedule</span></h2>
               <p className="section-body reveal" style={{ maxWidth: '560px', margin: '16px auto 0' }}>
-                All programs run Monday through Saturday. Trial sessions available — contact us to book yours.
+                All programs run Monday through Saturday. Trial sessions available, contact us to book yours.
               </p>
             </div>
             <div className="pricing-grid">
@@ -381,21 +381,18 @@ export default function Home() {
                       <span className="pricing-level">{(prog as any).level}</span>
                     </div>
                   </div>
-                  <div className="pricing-fee">
-                    <span className="pricing-amount">{(prog as any).fee}</span>
-                    <span className="pricing-period">per athlete</span>
-                  </div>
+
                   <div className="pricing-schedule">
                     <div className="pricing-schedule-row">
-                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v2M11 1v2M2 7h12"/></svg>
+                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><rect x="2" y="3" width="12" height="11" rx="2" /><path d="M5 1v2M11 1v2M2 7h12" /></svg>
                       <span>{prog.days}</span>
                     </div>
                     <div className="pricing-schedule-row">
-                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 2"/></svg>
+                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><circle cx="8" cy="8" r="6" /><path d="M8 5v3.5l2 2" /></svg>
                       <span>{(prog as any).time}</span>
                     </div>
                     <div className="pricing-schedule-row">
-                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><path d="M8 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 14a5 5 0 0 1 10 0"/></svg>
+                      <svg className="pricing-schedule-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '16px', height: '16px', flexShrink: 0 }}><path d="M8 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 14a5 5 0 0 1 10 0" /></svg>
                       <span>{prog.ages}</span>
                     </div>
                   </div>
