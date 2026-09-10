@@ -1,7 +1,6 @@
 // TODO (ISA owner): Replace fee, time, and days with your actual pricing and batch timings.
 export const programs = [
   {
-    icon: 'SP',
     name: 'Speed Skating',
     ages: 'Ages 8–25',
     coach: 'Gajendra Bansod',
@@ -13,7 +12,6 @@ export const programs = [
     desc: 'The flagship discipline at ISA. Master lap technique, explosive starts, and race tactics under our national-level coaching staff.',
   },
   {
-    icon: 'AF',
     name: 'Artistic Freestyle',
     ages: 'Ages 6–18',
     coach: 'Laxmikant Mate',
@@ -25,7 +23,6 @@ export const programs = [
     desc: 'A blend of dance, athleticism, and creativity. Students learn to express emotion through movement on skates at the highest artistic level.',
   },
   {
-    icon: 'SL',
     name: 'Slalom',
     ages: 'Ages 10–22',
     coach: 'Neer Murarkar',
@@ -37,7 +34,6 @@ export const programs = [
     desc: 'Navigate cones with precision and speed. Our slalom program covers classic, speed, and battle slalom techniques used in international competition.',
   },
   {
-    icon: 'AG',
     name: 'Aggressive / Stunt',
     ages: 'Ages 12–25',
     coach: 'Mohammad Uzair Ansari',

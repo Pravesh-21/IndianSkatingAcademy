@@ -334,7 +334,6 @@ export default function Home() {
                   onClick={() => setSelectedProgram(prog)}
                   style={{ cursor: 'pointer' }}
                 >
-                  <div className="program-icon" style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'var(--blue-dim)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--blue)', letterSpacing: '0.05em' }}>{prog.icon}</div>
                   <h3 className="program-name">{prog.name}</h3>
                   <div className="program-meta">
                     <span>{prog.ages}</span>
@@ -373,9 +372,6 @@ export default function Home() {
               {programs.map((prog, i) => (
                 <div key={prog.name} className="pricing-card reveal">
                   <div className="pricing-card-header">
-                    <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'var(--blue-dim)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--blue)', letterSpacing: '0.05em', flexShrink: 0 }}>
-                      {prog.icon}
-                    </div>
                     <div>
                       <h3 className="pricing-name">{prog.name}</h3>
                       <span className="pricing-level">{(prog as any).level}</span>
