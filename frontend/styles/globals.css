@@ -421,6 +421,7 @@ html[data-theme="light"] .noise-overlay {
 }
 
 .nav-logo {
+  flex-shrink: 0;
   font-family: var(--font-wordmark);
   font-size: 22px;
   font-weight: 700;
@@ -1947,6 +1948,7 @@ html[data-theme="light"] .marquee-item:hover img {
   justify-content: flex-start;
   align-items: center;
   margin-top: -120px;
+}
 .coaches-grid,
 .coaches-scroll {
   display: grid;
@@ -4241,9 +4243,11 @@ html[data-theme="light"] .nav-hamburger:hover {
 }
 
 /* ==============================================
-   RESPONSIVE BREAKPOINT — ≤ 768px
+   NAV COLLAPSE — ≤ 1100px
+   The logo + 7 desktop links need ~1070px; below that they
+   squeeze the logo to zero width, so switch to the hamburger.
    ============================================== */
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
 
   /* Hide desktop links, show hamburger */
   .nav-links {
@@ -4257,6 +4261,12 @@ html[data-theme="light"] .nav-hamburger:hover {
   .nav-mobile-overlay {
     display: block;
   }
+}
+
+/* ==============================================
+   RESPONSIVE BREAKPOINT — ≤ 768px
+   ============================================== */
+@media (max-width: 768px) {
 
   /* Slightly smaller nav on mobile */
   .nav {

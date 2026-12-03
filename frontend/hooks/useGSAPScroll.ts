@@ -37,11 +37,15 @@ export function useGSAPScroll() {
       });
 
       // --- Parallax on section headings ---
+      // fromTo with an explicit y: 0 start: a plain gsap.to() would record the
+      // reveal's hidden offset (y: 40) as its start value, leaving headings
+      // ~30px too low as they enter the viewport and overlapping the text below.
       const headings = el.querySelectorAll('.section-heading, .section-label');
       headings.forEach((heading) => {
-        gsap.to(heading, {
+        gsap.fromTo(heading, { y: 0 }, {
           y: -30,
           ease: 'none',
+          immediateRender: false,
           scrollTrigger: {
             trigger: heading,
             start: 'top bottom',

@@ -1,11 +1,30 @@
 'use client';
 
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl';
+import { getImageProps } from 'next/image';
 import { useEffect, useRef } from 'react';
 
 import './CircularGallery.css';
 
 type GL = Renderer['gl'];
+
+// Width the photos are resized to before becoming WebGL textures. The source
+// files are full-size camera images (up to 7008x4672); uploaded as-is, each one
+// costs up to ~175 MB of GPU memory and the gallery page needed ~5 GB in total.
+// A card is never drawn wider than ~1000 device px, so 1200 px stays sharp.
+const TEXTURE_WIDTH = 1200;
+
+// Route local images through Next's built-in image optimizer (/_next/image),
+// which resizes and caches them server-side. getImageProps' `src` is the 2x
+// variant, so take the explicit 1x candidate from srcSet instead.
+function textureUrl(src: string): string {
+  if (!src.startsWith('/')) return src; // remote URLs (e.g. the demo defaults) are used as-is
+  const { props } = getImageProps({ src, alt: '', width: TEXTURE_WIDTH, height: TEXTURE_WIDTH });
+  const oneX = props.srcSet?.split(', ').find(candidate => candidate.endsWith(' 1x'));
+  return oneX ? oneX.slice(0, -' 1x'.length) : props.src;
+}
+
+type GetTexture = (src: string, onLoad: (width: number, height: number) => void) => Texture;
 
 function debounce<T extends (...args: any[]) => void>(func: T, wait: number) {
   let timeout: number;
@@ -144,6 +163,7 @@ interface Viewport {
 interface MediaProps {
   geometry: Plane;
   gl: GL;
+  getTexture: GetTexture;
   image: string;
   index: number;
   length: number;
@@ -162,6 +182,7 @@ class Media {
   extra: number = 0;
   geometry: Plane;
   gl: GL;
+  getTexture: GetTexture;
   image: string;
   index: number;
   length: number;
@@ -189,6 +210,7 @@ class Media {
   constructor({
     geometry,
     gl,
+    getTexture,
     image,
     index,
     length,
@@ -204,6 +226,7 @@ class Media {
   }: MediaProps) {
     this.geometry = geometry;
     this.gl = gl;
+    this.getTexture = getTexture;
     this.image = image;
     this.index = index;
     this.length = length;
@@ -223,8 +246,10 @@ class Media {
   }
 
   createShader() {
-    const texture = new Texture(this.gl, {
-      generateMipmaps: true
+    // Shared with the other Media showing the same photo (the item list is
+    // duplicated for seamless looping), so each image is loaded only once.
+    const texture = this.getTexture(this.image, (width, height) => {
+      this.program.uniforms.uImageSizes.value = [width, height];
     });
     this.program = new Program(this.gl, {
       depthTest: false,
@@ -287,13 +312,6 @@ class Media {
       },
       transparent: true
     });
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = this.image;
-    img.onload = () => {
-      texture.image = img;
-      this.program.uniforms.uImageSizes.value = [img.naturalWidth, img.naturalHeight];
-    };
   }
 
   createMesh() {
@@ -407,6 +425,10 @@ class App {
   screen!: { width: number; height: number };
   viewport!: { width: number; height: number };
   raf: number = 0;
+  textures = new Map<string, { texture: Texture; size: [number, number] | null; waiting: ((w: number, h: number) => void)[] }>();
+  observer: IntersectionObserver | null = null;
+  isVisible: boolean = false;
+  destroyed: boolean = false;
 
   boundOnResize!: () => void;
   boundOnWheel!: (e: Event) => void;
@@ -440,14 +462,58 @@ class App {
     this.onResize();
     this.createGeometry();
     this.createMedias(items, bend, textColor, borderRadius, font);
-    this.update();
     this.addEventListeners();
+    this.observeVisibility();
   }
+
+  // The page has four of these; only animate the ones on (or near) the screen
+  // instead of running four 60fps render loops all the time.
+  observeVisibility() {
+    this.observer = new IntersectionObserver(
+      ([entry]) => {
+        const wasVisible = this.isVisible;
+        this.isVisible = entry.isIntersecting;
+        if (this.isVisible && !wasVisible && !this.destroyed) {
+          window.cancelAnimationFrame(this.raf);
+          this.raf = window.requestAnimationFrame(this.update);
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+    this.observer.observe(this.container);
+  }
+
+  // One texture per distinct photo, shared by every Media that shows it.
+  getTexture: GetTexture = (src, onLoad) => {
+    let entry = this.textures.get(src);
+    if (!entry) {
+      const texture = new Texture(this.gl, { generateMipmaps: true });
+      const created = { texture, size: null as [number, number] | null, waiting: [] as ((w: number, h: number) => void)[] };
+      this.textures.set(src, created);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.decoding = 'async';
+      img.onload = () => {
+        if (this.destroyed) return;
+        texture.image = img;
+        created.size = [img.naturalWidth, img.naturalHeight];
+        created.waiting.forEach(cb => cb(img.naturalWidth, img.naturalHeight));
+        created.waiting = [];
+      };
+      img.src = textureUrl(src);
+      entry = created;
+    }
+    if (entry.size) onLoad(entry.size[0], entry.size[1]);
+    else entry.waiting.push(onLoad);
+    return entry.texture;
+  };
 
   createRenderer() {
     this.renderer = new Renderer({
       alpha: true,
-      antialias: true,
+      // MSAA would multiply each canvas' framebuffer memory ~4x; the card and
+      // title edges are already smoothed in the fragment shader.
+      antialias: false,
       dpr: Math.min(window.devicePixelRatio || 1, 2)
     });
     this.gl = this.renderer.gl;
@@ -535,6 +601,7 @@ class App {
       return new Media({
         geometry: this.planeGeometry,
         gl: this.gl,
+        getTexture: this.getTexture,
         image: data.image,
         index,
         length: this.mediasImages.length,
@@ -552,6 +619,9 @@ class App {
   }
 
   onTouchDown(e: MouseEvent | TouchEvent) {
+    // Listeners are on window, so ignore input while this gallery is off-screen
+    // (otherwise paused galleries pile up scroll and jump when they reappear).
+    if (!this.isVisible) return;
     this.isDown = true;
     this.scroll.position = this.scroll.current;
     this.start = 'touches' in e ? e.touches[0].clientX : e.clientX;
@@ -570,6 +640,7 @@ class App {
   }
 
   onWheel(e: Event) {
+    if (!this.isVisible) return;
     const wheelEvent = e as WheelEvent;
     const delta = wheelEvent.deltaY || (wheelEvent as any).wheelDelta || (wheelEvent as any).detail;
     this.scroll.target += (delta > 0 ? this.scrollSpeed : -this.scrollSpeed) * 0.2;
@@ -602,7 +673,7 @@ class App {
     }
   }
 
-  update() {
+  update = () => {
     this.scroll.current = lerp(this.scroll.current, this.scroll.target, this.scroll.ease);
     const direction = this.scroll.current > this.scroll.last ? 'right' : 'left';
     if (this.medias) {
@@ -610,8 +681,9 @@ class App {
     }
     this.renderer.render({ scene: this.scene, camera: this.camera });
     this.scroll.last = this.scroll.current;
-    this.raf = window.requestAnimationFrame(this.update.bind(this));
-  }
+    // Stop the loop while off-screen; the IntersectionObserver restarts it.
+    this.raf = this.isVisible && !this.destroyed ? window.requestAnimationFrame(this.update) : 0;
+  };
 
   addEventListeners() {
     this.boundOnResize = this.onResize.bind(this);
@@ -631,7 +703,10 @@ class App {
   }
 
   destroy() {
+    this.destroyed = true;
     window.cancelAnimationFrame(this.raf);
+    this.observer?.disconnect();
+    this.textures.clear();
     window.removeEventListener('resize', this.boundOnResize);
     window.removeEventListener('mousewheel', this.boundOnWheel);
     window.removeEventListener('wheel', this.boundOnWheel);
@@ -644,6 +719,9 @@ class App {
     if (this.renderer && this.renderer.gl && this.renderer.gl.canvas.parentNode) {
       this.renderer.gl.canvas.parentNode.removeChild(this.renderer.gl.canvas as HTMLCanvasElement);
     }
+    // Free the GPU memory now instead of whenever the context is garbage
+    // collected (React dev mode mounts every effect twice, so this matters).
+    this.gl?.getExtension('WEBGL_lose_context')?.loseContext();
   }
 }
 
